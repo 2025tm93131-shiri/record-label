@@ -3,9 +3,12 @@ require("dotenv").config();
 const express = require("express");
 const basicAuth = require("basic-auth");
 const db = require("./db");
+const apiRoutes = require("./api");
+
 
 const app = express();
 app.use(express.json());
+app.use("/api", apiRoutes);
 
 const PORT = process.env.PORT || 3000;
 
